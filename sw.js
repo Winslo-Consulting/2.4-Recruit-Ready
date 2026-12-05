@@ -1,8 +1,8 @@
 /* Offline app shell. build-pwa.mjs replaces the list with all generated assets. */
-const PRECACHE = ["./","./index.html","./?privacy","./manifest.webmanifest","./favicon.svg","./apple-touch-icon.png","./app-icon-192.png","./app-icon-512.png","./assets/index-BudfC6Kz.js","./assets/index-RsCTp_3j.css"]; // GENERATED_PRECACHE
+const PRECACHE = ["./","./index.html","./?privacy","./privacy.html","./privacy-policy.html","./manifest.webmanifest","./favicon.svg","./apple-touch-icon.png","./app-icon-192.png","./app-icon-512.png","./assets/index-c21934864786.js","./assets/index-cbbf737c9d67.css"]; // GENERATED_PRECACHE
 const scopeUrl = new URL(self.registration.scope);
 const PREFIX = `recruit-ready-pwa-${encodeURIComponent(scopeUrl.pathname)}-`;
-const CACHE_NAME = `${PREFIX}9cab5be78f02`; // GENERATED_VERSION
+const CACHE_NAME = `${PREFIX}2cbf8b26c0d4`; // GENERATED_VERSION
 const urlFor = (path) => new URL(path, scopeUrl).href;
 const cacheable = new Set(PRECACHE.map(urlFor));
 
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
         if (response.status < 500) return response;
       } catch { /* Open the cached app shell when offline. */ }
       const cache = await caches.open(CACHE_NAME);
-      return await cache.match(urlFor("./index.html")) || await cache.match(urlFor("./")) || Response.error();
+      return await cache.match(event.request, {ignoreSearch:true}) || await cache.match(urlFor("./index.html")) || await cache.match(urlFor("./")) || Response.error();
     })());
     return;
   }

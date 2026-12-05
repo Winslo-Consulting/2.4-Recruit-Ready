@@ -1,7 +1,7 @@
 {
   "name": "2.4 Recruit Ready",
   "short_name": "Recruit Ready",
-  "description": "Independent training preparation for aspiring New Zealand Police recruits. Choose the 2.4 km Run or Full Police PAT pathway.",
+  "description": "Independent training preparation for aspiring New Zealand Police recruits. Choose the 2.4 km Run, Full Police PAT or Police PCT pathway.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
